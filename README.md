@@ -18,6 +18,8 @@ market-watch/
         ├── java/
         │   └── josef/
         │       └── marketwatch/
+        │           ├── config/
+        │           │   └── WebConfig.java
         │           ├── controller/
         │           │   └── AppController.java
         │           ├── model/
