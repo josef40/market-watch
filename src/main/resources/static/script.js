@@ -105,8 +105,11 @@
         }
 
         const resizeObserver = new ResizeObserver(() => {
-            if (chart && chartContainer.clientWidth > 0) {
-                chart.applyOptions({ width: chartContainer.clientWidth });
+            if (chart && chartContainer.clientWidth > 0 && chartContainer.clientHeight > 0) {
+                chart.applyOptions({
+                    width: chartContainer.clientWidth,
+                    height: chartContainer.clientHeight,
+                });
             }
         });
         resizeObserver.observe(chartContainer);

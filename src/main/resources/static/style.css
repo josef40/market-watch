@@ -184,7 +184,7 @@ main h1 {
 
 .sentiment-chart {
     width: 100%;
-    height: 260px;
+    aspect-ratio: 3 / 1;
 }
 
 /* Sentiment Controls & Toolbar */
@@ -336,14 +336,14 @@ main h1 {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
 }
 
 .grid-table th,
 .grid-table td {
     border: 1px solid #2a3346;
-    padding: 0.55rem 0.75rem;
+    padding: 0.3rem 0.5rem;
     text-align: center;
     white-space: nowrap;
 }
@@ -352,7 +352,7 @@ main h1 {
     background-color: #0e121c;
     color: #cbd5e1;
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
     position: sticky;
     top: 0;
@@ -361,7 +361,7 @@ main h1 {
 
 .grid-table td:first-child,
 .grid-table th:first-child {
-    width: 140px;
+    width: 115px;
     text-align: left;
     font-weight: 500;
     color: #e2e8f0;
