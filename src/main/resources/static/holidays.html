@@ -7,7 +7,7 @@
     <meta name="description" content="Market Watch - Holidays">
     <title>Holidays | Market Watch</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="holidays.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -24,8 +24,17 @@
             <a href="holidays.html" class="nav-link active" aria-current="page">Holidays</a>
         </nav>
     </header>
-    <main>
-        <h1>Holidays</h1>
+    <main class="main-holidays">
+        <h1>Market Holidays</h1>
+        <p id="holidays-subtitle" class="page-subtitle">US Stock Market Calendar</p>
+
+        <div class="calendar-legend" aria-label="Calendar legend">
+            <span class="legend-chip"><span class="legend-swatch swatch-today"></span>Today</span>
+            <span class="legend-chip"><span class="legend-swatch swatch-holiday"></span>Holiday (Closed)</span>
+            <span class="legend-chip"><span class="legend-swatch swatch-early"></span>Early Close (1:00 PM ET)</span>
+        </div>
+
+        <section id="holidays-calendar-grid" class="holidays-calendar-grid" aria-label="12-month market calendar"></section>
     </main>
 </body>
 

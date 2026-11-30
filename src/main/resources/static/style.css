@@ -651,3 +651,183 @@ main.main-sectors {
         grid-template-columns: 1fr;
     }
 }
+
+/* Holidays Calendar Page */
+main.main-holidays {
+    max-width: 1060px;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+
+.legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.legend-swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.swatch-today {
+    background-color: rgba(56, 189, 248, 0.22);
+    border: 2px solid #38bdf8;
+}
+
+.swatch-holiday {
+    background-color: rgba(239, 68, 68, 0.24);
+    border: 1px solid rgba(248, 113, 113, 0.7);
+}
+
+.swatch-early {
+    background-color: rgba(250, 204, 21, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.7);
+}
+
+.holidays-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 960px) {
+    .holidays-calendar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .holidays-calendar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 440px) {
+    .holidays-calendar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.month-card {
+    background-color: #111622;
+    border: 1px solid #2d3748;
+    border-radius: 5px;
+    padding: 0.55rem 0.65rem 0.6rem;
+}
+
+.month-card.is-current-month {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+.month-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.month-card.is-current-month .month-title {
+    color: #38bdf8;
+}
+
+.month-weekdays,
+.month-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.15rem;
+}
+
+.month-weekdays {
+    margin-bottom: 0.2rem;
+}
+
+.month-weekday {
+    text-align: center;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-bottom: 0.1rem;
+}
+
+.day-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid transparent;
+    user-select: none;
+}
+
+.day-cell.is-empty {
+    pointer-events: none;
+}
+
+.day-cell.is-trading-day {
+    color: #e2e8f0;
+    background-color: #161d2c;
+    border-color: #1f293d;
+}
+
+.day-cell.is-holiday {
+    color: #fca5a5;
+    background-color: rgba(239, 68, 68, 0.2);
+    border-color: rgba(248, 113, 113, 0.55);
+    font-weight: 600;
+}
+
+.day-cell.is-early-close {
+    color: #fde047;
+    background-color: rgba(250, 204, 21, 0.18);
+    border-color: rgba(250, 204, 21, 0.55);
+    font-weight: 600;
+}
+
+.day-cell.is-today {
+    outline: 2px solid #38bdf8;
+    outline-offset: -1px;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+}
+
+.day-cell[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #0b0f19;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
