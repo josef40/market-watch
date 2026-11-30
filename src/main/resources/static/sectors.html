@@ -7,7 +7,10 @@
     <meta name="description" content="Market Watch - Sectors">
     <title>Sectors | Market Watch</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"
+        defer></script>
+    <script src="market-charts.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -24,8 +27,44 @@
             <a href="holidays.html" class="nav-link">Holidays</a>
         </nav>
     </header>
-    <main>
+    <main class="main-wide">
         <h1>Sectors</h1>
+        <p class="page-subtitle">US Equity Sector SPDR ETFs across all 11 GICS sectors.</p>
+
+        <details class="sector-ref-details">
+            <summary class="sector-ref-toggle">Sector Descriptions</summary>
+            <div class="grid-table-wrapper sector-ref-wrapper">
+                <table class="grid-table sector-ref-table" aria-label="Sector ETF descriptions">
+                    <thead>
+                        <tr>
+                            <th>Ticker</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sectors-reference-tbody"></tbody>
+                </table>
+            </div>
+        </details>
+
+        <section class="sentiment-toolbar" aria-label="Sector chart controls">
+            <div class="toolbar-left">
+                <button id="btn-sync-market" class="btn-primary" type="button">Sync Data</button>
+                <span id="market-rate-badge" class="rate-limit-badge">8 / 8 calls left</span>
+                <span id="market-cooldown-timer" class="cooldown-timer" hidden></span>
+            </div>
+            <div class="toolbar-right">
+                <select id="market-chart-days" class="toolbar-select" aria-label="Days to display">
+                    <option value="100" selected>100 days</option>
+                    <option value="200">200 days</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="market-status" class="sentiment-status" aria-live="polite"></div>
+
+        <section id="market-charts-grid" class="market-charts-grid" data-page="sectors" aria-label="Sector charts">
+        </section>
     </main>
 </body>
 
