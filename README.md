@@ -1,6 +1,6 @@
 # 📊 Market Watch
 
-...
+A Spring Boot app that tracks US stock market sentiment, indices, sectors, and holidays.
 
 ## 🧬 Architecture
 * **Frontend:** HTML, CSS, JavaScript
