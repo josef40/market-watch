@@ -177,10 +177,21 @@ main h1 {
     display: inline-block;
 }
 
-.dot-10 { background-color: #ffffff; }
-.dot-20 { background-color: #facc15; }
-.dot-50 { background-color: #ef4444; }
-.dot-200 { background-color: #3b82f6; }
+.dot-10 {
+    background-color: #ffffff;
+}
+
+.dot-20 {
+    background-color: #facc15;
+}
+
+.dot-50 {
+    background-color: #ef4444;
+}
+
+.dot-200 {
+    background-color: #3b82f6;
+}
 
 .sentiment-chart {
     width: 100%;
@@ -422,7 +433,7 @@ main h1 {
 
 /* Indices & Sectors Market Charts Grid */
 main.main-wide {
-    max-width: 1400px;
+    max-width: 1200px;
     padding: 1.25rem 1.5rem;
 }
 
