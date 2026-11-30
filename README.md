@@ -21,30 +21,38 @@ market-watch/
         │           ├── config/
         │           │   └── WebConfig.java
         │           ├── controller/
-        │           │   └── AppController.java
+        │           │   ├── AppController.java
+        │           │   └── MarketDataController.java
         │           ├── dto/
+        │           │   ├── MarketDtos.java
         │           │   └── SentimentDtos.java
         │           ├── model/
         │           │   ├── ApiCallLog.java
         │           │   ├── AppState.java
         │           │   ├── DailyBar.java
+        │           │   ├── EtfDailyBar.java
         │           │   ├── MarketBreadth.java
         │           │   └── StockTicker.java
         │           ├── repository/
         │           │   ├── ApiCallLogRepository.java
         │           │   ├── AppStateRepository.java
+        │           │   ├── EtfDailyBarRepository.java
         │           │   ├── MarketBreadthRepository.java
         │           │   └── StockTickerRepository.java
         │           ├── service/
         │           │   ├── AppService.java
+        │           │   ├── MarketDataService.java
         │           │   ├── MassiveClient.java
         │           │   ├── RateLimitService.java
-        │           │   └── SentimentService.java
+        │           │   ├── SentimentService.java
+        │           │   └── TwelveDataClient.java
         │           └── App.java
         └── resources/
             └── static/
                 ├── holidays.html
+                ├── holidays.js
                 ├── indicies.html
+                ├── market-charts.js
                 ├── script.js
                 ├── sectors.html
                 ├── sentiment.html
