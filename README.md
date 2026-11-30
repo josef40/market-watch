@@ -22,15 +22,32 @@ market-watch/
         │           │   └── WebConfig.java
         │           ├── controller/
         │           │   └── AppController.java
+        │           ├── dto/
+        │           │   └── SentimentDtos.java
         │           ├── model/
+        │           │   ├── ApiCallLog.java
+        │           │   ├── AppState.java
+        │           │   ├── DailyBar.java
+        │           │   ├── MarketBreadth.java
+        │           │   └── StockTicker.java
         │           ├── repository/
+        │           │   ├── ApiCallLogRepository.java
+        │           │   ├── AppStateRepository.java
+        │           │   ├── MarketBreadthRepository.java
+        │           │   └── StockTickerRepository.java
         │           ├── service/
-        │           │   └── AppService.java
+        │           │   ├── AppService.java
+        │           │   ├── MassiveClient.java
+        │           │   ├── RateLimitService.java
+        │           │   └── SentimentService.java
         │           └── App.java
         └── resources/
             └── static/
-                ├── index.html
+                ├── holidays.html
+                ├── indicies.html
                 ├── script.js
+                ├── sectors.html
+                ├── sentiment.html
                 └── style.css
 ```
 
