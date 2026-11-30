@@ -39,6 +39,7 @@
                 background: { type: 'solid', color: '#111622' },
                 textColor: '#94a3b8',
                 fontFamily: "'Inter', sans-serif",
+                attributionLogo: false,
             },
             grid: {
                 vertLines: { visible: false },

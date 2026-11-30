@@ -151,6 +151,7 @@
                     textColor: '#94a3b8',
                     fontFamily: "'Inter', sans-serif",
                     fontSize: 11,
+                    attributionLogo: false,
                 },
                 grid: {
                     vertLines: { visible: false },
