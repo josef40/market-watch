@@ -113,7 +113,7 @@
 
     function updateChart(rows) {
         if (!chart) return;
-        const limit = parseInt(chartDaysSelect.value, 10) || 100;
+        const limit = parseInt(chartDaysSelect.value, 10) || 200;
         const sliced = (rows || []).slice(0, limit);
         const ascending = [...sliced].reverse();
         const toSeriesData = (aboveKey, totalKey) => ascending
@@ -201,7 +201,7 @@
     }
 
     function renderRows(rows) {
-        const limit = parseInt(chartDaysSelect.value, 10) || 100;
+        const limit = parseInt(chartDaysSelect.value, 10) || 200;
         const visibleRows = (rows || []).slice(0, limit);
         if (visibleRows.length === 0) {
             tbody.innerHTML = '<tr><td colspan="5" class="empty-cell">No data yet. Click "Fill New" or "Fill Old" to fetch US stock data.</td></tr>';

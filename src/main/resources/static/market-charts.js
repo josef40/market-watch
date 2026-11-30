@@ -306,7 +306,7 @@
     }
 
     async function loadCharts() {
-        const days = parseInt(daysSelect.value, 10) || 100;
+        const days = parseInt(daysSelect.value, 10) || 200;
         try {
             const res = await fetch(`/api/market/charts?symbols=${encodeURIComponent(symbolsParam)}&days=${days}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -332,7 +332,7 @@
         cooldownTimer.classList.add('info');
         cooldownTimer.textContent = 'Syncing...';
 
-        const days = parseInt(daysSelect.value, 10) || 100;
+        const days = parseInt(daysSelect.value, 10) || 200;
         try {
             const res = await fetch(`/api/market/sync?symbols=${encodeURIComponent(symbolsParam)}&days=${days}`, {
                 method: 'POST',
