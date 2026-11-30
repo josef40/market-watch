@@ -28,14 +28,12 @@
         </nav>
     </header>
     <main class="main-wide">
-        <h1>Indicies</h1>
-        <p class="page-subtitle">Major US market index ETFs: <span class="subtitle-highlight">SPY, QQQ, IWM</span>.</p>
-
         <section class="sentiment-toolbar" aria-label="Index chart controls">
             <div class="toolbar-left">
                 <button id="btn-sync-market" class="btn-primary" type="button">Sync Data</button>
                 <span id="market-rate-badge" class="rate-limit-badge">8 / 8 calls left</span>
                 <span id="market-cooldown-timer" class="cooldown-timer" hidden></span>
+                <span id="market-status" class="market-inline-status" aria-live="polite"></span>
             </div>
             <div class="toolbar-right">
                 <select id="market-chart-days" class="toolbar-select" aria-label="Days to display">
@@ -45,8 +43,6 @@
                 </select>
             </div>
         </section>
-
-        <div id="market-status" class="sentiment-status" aria-live="polite"></div>
 
         <section id="market-charts-grid" class="market-charts-grid" data-page="indices" aria-label="Index charts">
         </section>

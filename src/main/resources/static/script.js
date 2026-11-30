@@ -9,6 +9,7 @@
     const rateLimitBadge = document.getElementById('rate-limit-badge');
     const cooldownTimer = document.getElementById('cooldown-timer');
     const statusEl = document.getElementById('sentiment-status');
+    const syncStatusEl = document.getElementById('sentiment-sync-status');
     const trackedTickersEl = document.getElementById('tracked-tickers-count');
     const chartContainer = document.getElementById('sentiment-chart');
     const chartLegend = document.getElementById('chart-legend');
@@ -228,6 +229,44 @@
         statusEl.classList.toggle('error', isError);
     }
 
+    function getLatestCompletedWeekdayNy() {
+        const nyDateStr = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
+        const [y, m, d] = nyDateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d - 1));
+        while (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) {
+            dt.setUTCDate(dt.getUTCDate() - 1);
+        }
+        return dt.toISOString().slice(0, 10);
+    }
+
+    function updateSyncStatus(rateLimit, overrideMessage = null) {
+        if (!syncStatusEl) return;
+        syncStatusEl.classList.remove('up-to-date', 'error');
+        if (overrideMessage) {
+            syncStatusEl.textContent = overrideMessage;
+            if (overrideMessage.toLowerCase().includes('up to date')) {
+                syncStatusEl.classList.add('up-to-date');
+            }
+            return;
+        }
+        if (!rateLimit || !rateLimit.newestDate) {
+            syncStatusEl.textContent = 'Needs sync.';
+            return;
+        }
+        const target = getLatestCompletedWeekdayNy();
+        if (rateLimit.newestDate >= target) {
+            syncStatusEl.textContent = 'Up to date.';
+            syncStatusEl.classList.add('up-to-date');
+        } else {
+            syncStatusEl.textContent = 'Needs sync.';
+        }
+    }
+
     function buildSummaryStatus(rateLimit) {
         if (!rateLimit || rateLimit.tradingDaysCount === 0) return '';
         return `${rateLimit.tradingDaysCount} / 400 days (${rateLimit.oldestDate} → ${rateLimit.newestDate})`;
@@ -244,6 +283,7 @@
                 renderRows(latestRows);
                 updateChart(latestRows);
                 setStatus(buildSummaryStatus(data.rateLimit));
+                updateSyncStatus(data.rateLimit);
             }
         } catch (err) {
             if (!rateLimitOnly) {
@@ -275,14 +315,9 @@
             if (data.callsMade === 0 && data.rateLimit.remainingCalls > 0) {
                 lockedEndpoint = null;
                 autoMode = false;
-                cooldownTimer.hidden = false;
-                cooldownTimer.classList.add('info');
-                cooldownTimer.textContent = data.message;
-                setTimeout(() => {
-                    if (!isFetching && remainingCalls > 0) {
-                        cooldownTimer.hidden = true;
-                    }
-                }, 4000);
+                updateSyncStatus(data.rateLimit, data.message);
+            } else {
+                updateSyncStatus(data.rateLimit);
             }
         } catch (err) {
             lockedEndpoint = null;

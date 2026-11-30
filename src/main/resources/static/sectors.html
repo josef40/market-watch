@@ -28,9 +28,6 @@
         </nav>
     </header>
     <main class="main-sectors">
-        <h1>Sectors</h1>
-        <p class="page-subtitle">US Equity Sector SPDR ETFs across all 11 GICS sectors.</p>
-
         <details class="sector-ref-details">
             <summary class="sector-ref-toggle">Sector Descriptions</summary>
             <div class="grid-table-wrapper sector-ref-wrapper">
@@ -52,6 +49,7 @@
                 <button id="btn-sync-market" class="btn-primary" type="button">Sync Data</button>
                 <span id="market-rate-badge" class="rate-limit-badge">8 / 8 calls left</span>
                 <span id="market-cooldown-timer" class="cooldown-timer" hidden></span>
+                <span id="market-status" class="market-inline-status" aria-live="polite"></span>
             </div>
             <div class="toolbar-right">
                 <select id="market-chart-days" class="toolbar-select" aria-label="Days to display">
@@ -61,8 +59,6 @@
                 </select>
             </div>
         </section>
-
-        <div id="market-status" class="sentiment-status" aria-live="polite"></div>
 
         <section id="market-charts-grid" class="market-charts-grid" data-page="sectors" aria-label="Sector charts">
         </section>

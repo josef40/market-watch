@@ -27,10 +27,6 @@
         </nav>
     </header>
     <main>
-        <h1>Sentiment</h1>
-        <p class="page-subtitle">Tracks relation between all US stocks <span class="subtitle-highlight">(currently:
-                <span id="tracked-tickers-count">—</span>)</span> and 10, 20, 50, 200-day moving average.</p>
-
         <section class="sentiment-toolbar" aria-label="Sentiment controls">
             <div class="toolbar-left">
                 <button id="btn-fill-new" class="btn-primary" type="button">Fill New</button>
@@ -38,6 +34,7 @@
                 <button id="btn-auto-fill" class="btn-secondary" type="button">Auto</button>
                 <span id="rate-limit-badge" class="rate-limit-badge">5 / 5 calls left</span>
                 <span id="cooldown-timer" class="cooldown-timer" hidden></span>
+                <span id="sentiment-sync-status" class="market-inline-status" aria-live="polite"></span>
             </div>
             <div class="toolbar-right">
                 <select id="chart-days" class="toolbar-select" aria-label="Days to display">

@@ -335,6 +335,20 @@ main h1 {
     color: #f87171;
 }
 
+.market-inline-status {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+}
+
+.market-inline-status.up-to-date {
+    color: #34d399;
+    font-weight: 500;
+}
+
+.market-inline-status.error {
+    color: #f87171;
+}
+
 /* Spreadsheet / Grid-like Table */
 .grid-table-wrapper {
     width: 100%;
@@ -433,12 +447,56 @@ main h1 {
 
 /* Indices & Sectors Market Charts Grid */
 main.main-wide {
-    max-width: 1400px;
+    max-width: 1200px;
     padding: 1.25rem 1.5rem;
 }
 
 main.main-sectors {
     max-width: 1000px;
+    padding: 0.65rem 1.5rem 1rem;
+}
+
+main.main-sectors h1 {
+    margin-bottom: 0.1rem;
+    line-height: 1.2;
+}
+
+main.main-sectors .page-subtitle {
+    margin-bottom: 0.45rem;
+}
+
+main.main-sectors .sector-ref-details {
+    margin: 0 auto 0.45rem;
+}
+
+main.main-sectors .sector-ref-toggle {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+}
+
+main.main-sectors .sentiment-toolbar {
+    margin-bottom: 0.25rem;
+}
+
+main.main-sectors .sentiment-status {
+    min-height: 0;
+    margin-bottom: 0.25rem;
+}
+
+.market-charts-grid[data-page="sectors"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+}
+
+main.main-sectors .etf-card {
+    padding: 0.3rem 0.75rem;
+    gap: 0.2rem;
+}
+
+main.main-sectors .etf-description {
+    margin-bottom: 0;
+    line-height: 1.2;
 }
 
 .market-charts-grid {
@@ -654,7 +712,8 @@ main.main-sectors {
 
 /* Holidays Calendar Page */
 main.main-holidays {
-    max-width: 1060px;
+    max-width: 1000px;
+    padding: 0.75rem 1.5rem 0;
 }
 
 .calendar-legend {
@@ -700,7 +759,7 @@ main.main-holidays {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.6rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 }
 
 @media (max-width: 960px) {
@@ -773,7 +832,7 @@ main.main-holidays {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 1.5rem;
+    aspect-ratio: 1 / 1;
     border-radius: 3px;
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;

@@ -94,13 +94,13 @@
     let maxCalls = 8;
     let cooldownSeconds = 0;
     let countdownInterval = null;
-    let hasAutoSyncedOnLoad = false;
 
     const chartInstances = {};
 
-    function setStatus(text, isError = false) {
+    function setStatus(text, isError = false, isUpToDate = false) {
         statusEl.textContent = text || '';
         statusEl.classList.toggle('error', isError);
+        statusEl.classList.toggle('up-to-date', isUpToDate && !isError);
     }
 
     function updateSyncButton() {
@@ -315,12 +315,8 @@
             const data = await res.json();
             renderChartsData(data);
             renderRateLimit(data);
-            setStatus(data.message || '');
-
-            if (!hasAutoSyncedOnLoad && data.staleSymbols && data.staleSymbols.length > 0 && data.remainingCalls > 0) {
-                hasAutoSyncedOnLoad = true;
-                syncCharts();
-            }
+            const isUpToDate = Array.isArray(data.staleSymbols) && data.staleSymbols.length === 0;
+            setStatus(data.message || '', false, isUpToDate);
         } catch (err) {
             setStatus(`Failed to load market data: ${err.message}`, true);
         }
@@ -346,7 +342,8 @@
             const data = await res.json();
             renderChartsData(data);
             renderRateLimit(data);
-            setStatus(data.message || '');
+            const isUpToDate = Array.isArray(data.staleSymbols) && data.staleSymbols.length === 0;
+            setStatus(data.message || '', false, isUpToDate);
         } catch (err) {
             setStatus(`Sync failed: ${err.message}`, true);
         } finally {
