@@ -59,9 +59,7 @@
                 mode: LightweightCharts.CrosshairMode.Normal,
             },
             handleScale: false,
-            handleScroll: {
-                mouseWheel: false,
-            },
+            handleScroll: false,
             localization: {
                 priceFormatter: (p) => p.toFixed(2),
                 timeFormatter: (t) => {
