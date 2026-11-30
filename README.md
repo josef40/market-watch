@@ -61,7 +61,7 @@ market-watch/
 ```
 
 ## 🚀 Getting Started
-1. Create a PostgreSQL database called `sectorwatch` and get API keys from [Twelve Data](https://twelvedata.com) and [Massive](https://massive.com).
+1. Create a PostgreSQL database called `marketwatch` and get API keys from [Twelve Data](https://twelvedata.com) and [Massive](https://massive.com).
 2. Create a `.env` file in the root folder and add your credentials:
    ```env
    TWELVEDATA_API_KEY=your_twelvedata_key
