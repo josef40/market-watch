@@ -2,7 +2,9 @@
     const gridEl = document.getElementById('holidays-calendar-grid');
     if (!gridEl) return;
 
-    const subtitleEl = document.getElementById('holidays-subtitle');
+    const yearLabelBtn = document.getElementById('holidays-year');
+    const btnPrevYear = document.getElementById('btn-prev-year');
+    const btnNextYear = document.getElementById('btn-next-year');
 
     const MONTH_NAMES = [
         'January', 'February', 'March', 'April', 'May', 'June',
@@ -262,14 +264,28 @@
 
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const year = today.getFullYear();
+    const currentYear = today.getFullYear();
+    let selectedYear = currentYear;
 
-    if (subtitleEl) {
-        subtitleEl.textContent = `${year} US Stock Market Calendar`;
+    function renderYear(year) {
+        selectedYear = year;
+        if (yearLabelBtn) {
+            yearLabelBtn.textContent = String(year);
+        }
+        const holidays = getUsMarketHolidays(year);
+        const holidayMap = new Map(holidays.map((h) => [toIsoDate(h.date), h]));
+        renderCalendar(year, today, holidayMap);
     }
 
-    const holidays = getUsMarketHolidays(year);
-    const holidayMap = new Map(holidays.map((h) => [toIsoDate(h.date), h]));
+    if (btnPrevYear) {
+        btnPrevYear.addEventListener('click', () => renderYear(selectedYear - 1));
+    }
+    if (btnNextYear) {
+        btnNextYear.addEventListener('click', () => renderYear(selectedYear + 1));
+    }
+    if (yearLabelBtn) {
+        yearLabelBtn.addEventListener('click', () => renderYear(currentYear));
+    }
 
-    renderCalendar(year, today, holidayMap);
+    renderYear(currentYear);
 })();

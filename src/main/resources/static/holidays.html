@@ -25,10 +25,17 @@
         </nav>
     </header>
     <main class="main-holidays">
-        <div class="calendar-legend" aria-label="Calendar legend">
-            <span class="legend-chip"><span class="legend-swatch swatch-today"></span>Today</span>
-            <span class="legend-chip"><span class="legend-swatch swatch-holiday"></span>Holiday (Closed)</span>
-            <span class="legend-chip"><span class="legend-swatch swatch-early"></span>Early Close (1:00 PM ET)</span>
+        <div class="holidays-top-bar">
+            <div class="year-switcher" aria-label="Select calendar year">
+                <button id="btn-prev-year" class="year-nav-btn" type="button" aria-label="Previous year">&lsaquo;</button>
+                <button id="holidays-year" class="year-label-btn" type="button" title="Jump to current year"></button>
+                <button id="btn-next-year" class="year-nav-btn" type="button" aria-label="Next year">&rsaquo;</button>
+            </div>
+            <div class="calendar-legend" aria-label="Calendar legend">
+                <span class="legend-chip"><span class="legend-swatch swatch-today"></span>Today</span>
+                <span class="legend-chip"><span class="legend-swatch swatch-holiday"></span>Holiday (Closed)</span>
+                <span class="legend-chip"><span class="legend-swatch swatch-early"></span>Early Close (1:00 PM ET)</span>
+            </div>
         </div>
 
         <section id="holidays-calendar-grid" class="holidays-calendar-grid" aria-label="12-month market calendar"></section>
