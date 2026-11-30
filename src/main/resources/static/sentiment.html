@@ -7,6 +7,8 @@
     <meta name="description" content="Market Watch - Sentiment">
     <title>Sentiment | Market Watch</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"
+        defer></script>
     <script src="script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +28,61 @@
     </header>
     <main>
         <h1>Sentiment</h1>
+        <p class="page-subtitle">Tracks relation between all US stocks <span class="subtitle-highlight">(currently:
+                <span id="tracked-tickers-count">—</span>)</span> and 10, 20, 50, 200-day moving average.</p>
+
+        <section class="sentiment-toolbar" aria-label="Sentiment controls">
+            <div class="toolbar-left">
+                <button id="btn-fill-new" class="btn-primary" type="button">Fill New</button>
+                <button id="btn-fill-old" class="btn-primary" type="button">Fill Old</button>
+                <button id="btn-auto-fill" class="btn-secondary" type="button">Auto</button>
+                <span id="rate-limit-badge" class="rate-limit-badge">5 / 5 calls left</span>
+                <span id="cooldown-timer" class="cooldown-timer" hidden></span>
+            </div>
+            <div class="toolbar-right">
+                <select id="chart-days" class="toolbar-select" aria-label="Days to display">
+                    <option value="100" selected>100 days</option>
+                    <option value="200">200 days</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="chart-card" aria-label="Breadth chart">
+            <div class="chart-header">
+                <div class="chart-legend" id="chart-legend">
+                    <button type="button" class="legend-item active" data-series="10"><span
+                            class="legend-dot dot-10"></span>10 SMA</button>
+                    <button type="button" class="legend-item active" data-series="20"><span
+                            class="legend-dot dot-20"></span>20 SMA</button>
+                    <button type="button" class="legend-item active" data-series="50"><span
+                            class="legend-dot dot-50"></span>50 SMA</button>
+                    <button type="button" class="legend-item active" data-series="200"><span
+                            class="legend-dot dot-200"></span>200 SMA</button>
+                </div>
+            </div>
+            <div id="sentiment-chart" class="sentiment-chart"></div>
+        </section>
+
+        <div id="sentiment-status" class="sentiment-status" aria-live="polite"></div>
+
+        <div class="grid-table-wrapper">
+            <table id="sentiment-table" class="grid-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>10</th>
+                        <th>20</th>
+                        <th>50</th>
+                        <th>200</th>
+                    </tr>
+                </thead>
+                <tbody id="sentiment-tbody">
+                    <tr>
+                        <td colspan="5" class="empty-cell">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </main>
 </body>
 
