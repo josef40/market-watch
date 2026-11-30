@@ -60,5 +60,13 @@ market-watch/
 ```
 
 ## 🚀 Getting Started
-1. Run `App.java`
-2. Open **http://localhost:8080**
+1. Create a PostgreSQL database called `sectorwatch` and get API keys from [Twelve Data](https://twelvedata.com) and [Massive](https://massive.com).
+2. Create a `.env` file in root folder and add your credentials:
+   ```env
+   TWELVEDATA_API_KEY=your_twelvedata_key
+   MASSIVE_API_KEY=your_massive_key
+   DB_USER=your_postgres_username
+   DB_PASSWORD=your_postgres_password
+   ```
+3. Run `App.java`
+4. Open **http://localhost:8080**
